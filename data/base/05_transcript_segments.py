@@ -415,7 +415,7 @@ def parse_json(input_json, gene_id_to_tg_info):
 
         for node in graph_data["elements"]["nodes"]:
             # TYW node_id => id for barcode version
-            tg_id = node["data"]["node_id"]
+            tg_id = node["data"]["id"]
             associated_gene = annotation_dict[tg_id]["associated_gene"]
             unique_id = annotation_dict[tg_id]["unique_id"]
             category = annotation_dict[tg_id]["category"]

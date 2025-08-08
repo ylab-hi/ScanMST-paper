@@ -117,7 +117,6 @@ def isoseq_gtf_parser(in_gtf):
             overlapped_gene = feature.attr.get("overlapped_gene")
             ref_length = feature.attr.get("ref_length")
 
-            # TYW
             segment_id = feature.attr["segment_id"]
 
             # segment category
@@ -450,7 +449,7 @@ def parse_json(
         # uid => tg_id
         # TYW node_id => id for barcode version
         node_mapping = {
-            node["data"]["id"]: node["data"]["node_id"]
+            node["data"]["id"]: node["data"]["id"]
             for node in graph_data["elements"]["nodes"]
         }
         # logger.info(f"{node_mapping=}")

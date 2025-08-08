@@ -142,12 +142,12 @@ def filter_network_by_trace_ids(original_data, selected_tg_ids, selected_tg_id_p
     filtered_nodes = [
         node
         for node in original_data["elements"]["nodes"]
-        if node["data"]["node_id"] in selected_tg_ids
+        if node["data"]["id"] in selected_tg_ids
     ]
 
     # mapping node id (as edge id in JSON) to TG_id
     node_mapping = {
-        node["data"]["id"]: node["data"]["node_id"]
+        node["data"]["id"]: node["data"]["id"]
         for node in original_data["elements"]["nodes"]
     }
 

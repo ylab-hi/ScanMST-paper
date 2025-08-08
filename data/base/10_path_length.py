@@ -69,7 +69,7 @@ def obtain_path_length(in_file, out_file):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="")
+    parser = argparse.ArgumentParser(description="Path length Calculation")
     parser.add_argument(
         "-i",
         "--input",

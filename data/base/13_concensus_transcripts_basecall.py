@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/projects/b1171/twp7981/bin/mambaforge/envs/bio/bin/python
 # -*- coding: utf-8 -*-
 import pysam
 import argparse
