@@ -1,0 +1,7 @@
+cell	shared	not_shared
+PC3	10	301
+VCaP	23	197
+DU145	13	103
+LuCaP	32	305
+LNCaP	2	81
+22Rv1	2	51
