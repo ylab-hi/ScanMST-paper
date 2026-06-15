@@ -564,19 +564,6 @@ def vcf_annotation(
                         hop_field = "dispersed-exon"
                     else:
                         hop_field = "exon-recombination"
-                        # WARN refine condition
-                        """
-                        if is_recombinant_exon(
-                            trx_to_segment_id_exons_dict,
-                            trx_id,
-                            segment_id1,
-                            segment_id2,
-                            ref_gtf_interval_trees_transcripts,
-                        ):
-                            hop_field = "recombinant-exon"
-                        else:
-                            hop_field = "Other"  # not exists
-                        """
                 else:
                     # In-genic other TSVs
                     # hop_field = "other"
@@ -607,7 +594,7 @@ def vcf_annotation(
                     ):
                         hop_field = "novel-exon-insertion"
                     else:
-                        hop_field = "other"
+                        hop_field = "dispersed-exon"
 
             hop_field_list.append(hop_field)
 
@@ -688,13 +675,19 @@ def is_fusion(
     except KeyError:
         print(f"{trx_id=}; {segment_id2=}")
 
-    _category_current, _subcategory_current = trx_to_segment_id_category_dict[trx_id][
-        segment_id1
-    ].split("\t")
+    try:
+        _category_current, _subcategory_current = trx_to_segment_id_category_dict[trx_id][
+            segment_id1
+        ].split("\t")
+    except KeyError:
+        print(f"{trx_id=}; {segment_id1=}")
 
-    _category_next, _subcategory_next = trx_to_segment_id_category_dict[trx_id][
-        segment_id2
-    ].split("\t")
+    try:
+        _category_next, _subcategory_next = trx_to_segment_id_category_dict[trx_id][
+            segment_id2
+        ].split("\t")
+    except KeyError:
+        print(f"{trx_id=}; {segment_id2=}")
 
     return (
         gene_current != gene_next
@@ -795,13 +788,43 @@ def is_recombinant_exon(
     return bool(assigned_trx_current != assigned_trx_next)
 
 
-def compare_list_of_exons(exons_1, exons_2, diff_threshold=5) -> bool:
-    """Check whether two list of exons are identical or not."""
+def compare_list_of_exons(exons_1, exons_2, diff_threshold=5, boundary_threshold=50) -> bool:
+    """
+    Check whether two lists of exons are identical or represent the same structure.
+
+    For multi-exon segments (same number of exons > 1):
+    - All internal splice sites (introns) must be identical
+    - Outer boundaries of first and last exons can differ by up to boundary_threshold bp
+
+    Example with 4 exons each:
+        exons_1: [E1]----[E2]----[E3]----[E4]
+        exons_2: [E1']---[E2]----[E3]----[E4']
+                  ^                        ^
+        outer boundary (≤50bp diff)   outer boundary (≤50bp diff)
+
+    Requirements for multi-exon match:
+        - E1.end == E1'.end (internal splice site must match)
+        - E2, E3 must be identical (middle exons match exactly)
+        - E4.start == E4'.start (internal splice site must match)
+        - |E1.start - E1'.start| <= boundary_threshold
+        - |E4.end - E4'.end| <= boundary_threshold
+
+    Args:
+        exons_1: The first list of GenomicIntervals.
+        exons_2: The second list of GenomicIntervals.
+        diff_threshold: Maximum allowed difference for single-exon boundaries (default: 5bp).
+        boundary_threshold: Maximum allowed difference for outer boundaries in
+            multi-exon matching (default: 50bp).
+
+    Returns:
+        True if exon lists are identical or structurally equivalent, False otherwise.
+    """
     if exons_1 == exons_2:
         return True
     elif exons_1[0].strand != exons_2[0].strand or exons_1[0].chrom != exons_2[0].chrom:
         return False
     else:
+        # Single exon case
         # [xxxx]->         <-[xxxx]
         #  [xxx]->         <-[xxx]
         if len(exons_1) == len(exons_2) == 1:
@@ -815,15 +838,17 @@ def compare_list_of_exons(exons_1, exons_2, diff_threshold=5) -> bool:
                     abs(exons_1[0].start - exons_2[0].start) <= diff_threshold
                     and abs(exons_1[0].end - exons_2[0].end) <= diff_threshold
                 )
+        # Multi-exon case
+        # Introns must be identical; outer boundaries can differ by boundary_threshold
+        # [xxxx] [xxxx]->         <-[xxxx] [xxx]
+        #  [xxx] [xxxx]->         <-[xxxx] [xxxx]
         else:
-            # [xxxx] [xxxx]->         <-[xxxx] [xxx]
-            #  [xxx] [xxxx]->         <-[xxxx] [xxxx]
             return (
                 exons_1[1:-1] == exons_2[1:-1]
                 and exons_1[0].end == exons_2[0].end
                 and exons_1[-1].start == exons_2[-1].start
-                and abs(exons_1[0].start - exons_2[0].start) <= diff_threshold
-                and abs(exons_1[-1].end - exons_2[-1].end) <= diff_threshold
+                and abs(exons_1[0].start - exons_2[0].start) <= boundary_threshold
+                and abs(exons_1[-1].end - exons_2[-1].end) <= boundary_threshold
             )
 
 

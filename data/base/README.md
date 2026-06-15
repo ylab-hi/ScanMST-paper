@@ -1,1 +1,1 @@
-## Analysis scripts for PacBio Iso-Seq ScanNLT calls
+## Analysis scripts for PacBio Iso-Seq ScanMST calls

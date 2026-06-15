@@ -32,16 +32,15 @@ def prepare_data(bins, labels, input_file, column):
 
     # Create `path_group` using the bins and labels
     df = pd.read_csv(input_file, sep='\t')
-    df['path_group'] = pd.cut(df['path_number'], bins=bins, labels=labels, right=True)
+    df['path_group'] = pd.cut(df[column], bins=bins, labels=labels, right=True)
 
     # Calculate the count for each group
     df_aggregated = df.groupby('path_group').size().reset_index(name='count')
 
     # Display the first 5 rows
-    print(df_aggregated.head(10).to_markdown(index=False, numalign="left", stralign="left"))
+    #print(df_aggregated.head(10).to_markdown(index=False, numalign="left", stralign="left"))
 
     # Print the column names and their data types
-    print(df_aggregated.info())
     return df_aggregated
 
 
@@ -104,6 +103,7 @@ if __name__ == "__main__":
     labels = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11-30", "31-50", "51-100", "101-200", "201-800"]
     input_file = "./data/combined_TSG_stats.txt"
     df = prepare_data(bins, labels, input_file, "path_number")
+    print(df)
     category_order = labels
     hist_plot(df, category_order, xlabel="Path number", title="The number of paths in transcript segment graphs", output_fig="path_number_distribution.pdf", window_size=1, bar_col="#c7e9c0", line_col="#fd8d3c")
     ####################################################################
@@ -112,12 +112,6 @@ if __name__ == "__main__":
     labels = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "11-20", "21-30", "31-50", "51-100", "101-200", "201-600"]
     input_file = "./data/combined_TSG_stats.txt"
     df = prepare_data(bins, labels, input_file, "node_num")
+    print(df)
     category_order = labels
     hist_plot(df, category_order, xlabel="Segment number", title="The number of segments in transcript segment graphs", output_fig="node_number_distribution.pdf", window_size=1, bar_col="#c6dbef", line_col="#fd8d3c")
-    #############################################################################
-    bins = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 30, 50, 100, 200, 800]
-    labels = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11-30", "31-50", "51-100", "101-200", "201-800"]
-    input_file = "./data/combined_TSG_stats.txt"
-    df = prepare_data(bins, labels, input_file, "graph_size")
-    category_order = labels
-    hist_plot(df, category_order, xlabel="Graph size", title="The number of edges in transcript segment graphs", output_fig="graph_size_distribution.pdf", window_size=1, bar_col="#6baed6", line_col="#fd8d3c")

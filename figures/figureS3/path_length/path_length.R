@@ -13,7 +13,7 @@ pdf("path_length_distribution.pdf", width = 6, height = 6);
 # calculate the total number of count of element in each path length
 
 ggplot(data, aes(x = path_length)) +
-    geom_histogram(aes(y = ..count..), binwidth = 0.5, fill = "#41ab5d", color = "white", center = 0) +
+    geom_bar(aes(y = after_stat(count)), fill = "#41ab5d", color = "white", width = 0.6) +
     #geom_density(color = "#7995C4", size = 1) +
     labs(x = "Path Length", y = "Count", title="The distribution of path length") + 
     scale_y_log10() +

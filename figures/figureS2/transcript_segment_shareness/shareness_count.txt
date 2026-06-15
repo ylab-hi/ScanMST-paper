@@ -1,5 +1,0 @@
-tg_number	number_of_cells
-3735	1
-26	2
-7	3
-1	4

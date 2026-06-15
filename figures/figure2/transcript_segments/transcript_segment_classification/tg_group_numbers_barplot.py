@@ -51,7 +51,7 @@ color_palettes = {
         "mutually_exclusive_exons": '#c7e9c0' # Pale green
     },
     "Gene-fusion segment": {
-        "readthrough fusion": '#fd8d3c',                 # Deep purple
+        "adjacent fusion": '#fd8d3c',                 # Deep purple
         "non_adjacent fusion": '#ffb380',                 # Deep purple
     },
     "Neo-segment": {
