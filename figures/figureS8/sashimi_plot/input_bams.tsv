@@ -1,0 +1,4 @@
+CPTAC_normal	C3N-00204-06_normal.bam	Normal	CPTAC_normal
+TCGA_normal	TCGA-BH-A0BZ-11A-61R-A12P-07_MET.bam	Normal	TCGA_normal 
+CPTAC_tumor	C3N-00204-03_met.bam	Tumor	CPTAC_tumor 
+TCGA_tumor	TCGA-BH-A0BZ-01A-31R-A12P-07_MET.bam	Tumor	TCGA_tumor  

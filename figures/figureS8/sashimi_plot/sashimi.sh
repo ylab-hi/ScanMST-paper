@@ -1,0 +1,1 @@
+python ggsashimi.py -b input_bams.tsv -c chr7:116570000-116670000 -o output_figure  --color-factor 3 --alpha 0.5 -M 60 --ann-height 1.2 -P palette.txt --ymax-per-id "CPTAC_normal=400,TCGA_normal=100,CPTAC_tumor=400,ATCGA_tumor=100"
