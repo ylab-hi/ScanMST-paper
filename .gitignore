@@ -210,6 +210,7 @@ __marimo__/
 .DS_Store
 .RData
 .Rhistory
+.serena/
 
 # oh-my-claudecode state
 .omc/
