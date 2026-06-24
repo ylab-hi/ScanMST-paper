@@ -51,6 +51,28 @@ plot_data$mechanism <- factor(plot_data$mechanism, levels = c("splicing", "readt
 save.image(file = "workspace_data.RData")
 load("workspace_data.RData")
 
+# Perform t-tests comparing effective distance vs natural distance for each mechanism
+cat("\n=== T-Test Results: Effective Distance vs Natural Distance ===\n\n")
+
+for (mech in c("splicing", "readthrough")) {
+  subset_data <- data_subset %>% filter(mechanism == mech)
+
+  effective_dist <- subset_data$effective_distance
+  natural_dist <- subset_data$natural_distance
+
+  # Paired t-test
+  t_test_result <- t.test(effective_dist, natural_dist, paired = TRUE)
+
+  cat("Mechanism:", mech, "\n")
+  cat("  n =", length(effective_dist), "\n")
+  cat("  Effective Distance - Mean:", round(mean(effective_dist), 2), ", SD:", round(sd(effective_dist), 2), "\n")
+  cat("  Natural Distance - Mean:", round(mean(natural_dist), 2), ", SD:", round(sd(natural_dist), 2), "\n")
+  cat("  t-statistic:", round(t_test_result$statistic, 4), "\n")
+  cat("  p-value:", format(t_test_result$p.value, scientific = TRUE), "\n")
+  cat("  95% CI:", round(t_test_result$conf.int[1], 2), "to", round(t_test_result$conf.int[2], 2), "\n")
+  cat("\n")
+}
+
 # 2. Create the plot
 # ggplot(plot_data, aes(x = mechanism, y = distance_value, fill = distance_type)) +
 #     geom_boxplot(outlier.shape = NA) + # Hide outliers if they squash the boxes
