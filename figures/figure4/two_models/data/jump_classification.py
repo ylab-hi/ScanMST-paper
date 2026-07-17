@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Add mechanism column to SV data based on abs_link_sv_diff1 and abs_link_sv_diff2 values.
-- readthrough: if both abs_link_sv_diff1  + abs_link_sv_diff2 <= 50
+- readthrough: if both abs_link_sv_diff1  + abs_link_sv_diff2 < 50
 - splicing: otherwise (when both values are present)
 - blank: if either value is missing
 """
@@ -33,7 +33,7 @@ def classify_mechanism(abs_link_sv_diff1, abs_link_sv_diff2):
         return ''
     
     # Classify based on threshold
-    if v1 + v2 <= 50:
+    if v1 + v2 < 50:
         return 'readthrough'
     else:
         return 'splicing'
