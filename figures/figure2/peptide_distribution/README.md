@@ -1,25 +1,7 @@
-# Peptide Distribution — Donut Chart
+# MST-derived Peptides (Fig 2e)
 
-Donut chart showing the distribution of peptides across five segment categories.
+Donut chart of mass-spectrometry peptides by transcript segment category.
 
-## Script
-
-- `doenut.R` — generates the donut chart using `ggplot2`
-
-## Categories and Counts
-
-| Category | Count |
-|----------|-------|
-| Canonical segment | 96 |
-| Splice-variant segment | 84 |
-| Neo-segment | 59 |
-| Gene-fusion segment | 10 |
-| Segment-segment junction | 3 |
-
-## Output
-
-The script renders directly to the R graphics device. Save manually or add a `ggsave()` call to export to PDF.
-
-## Dependencies
-
-- R: `webr`, `ggplot2`, `dplyr`
+- Script: `peptide_distribution_donut.R`
+- Data: `peptide_distribution_donut.tsv` — `category`, `count`, `percentage`
+- Output: `peptide_distribution_donut.pdf`

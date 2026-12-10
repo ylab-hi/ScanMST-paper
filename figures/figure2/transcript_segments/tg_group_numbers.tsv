@@ -1,0 +1,14 @@
+supergroup	group	count
+Canonical segment	3prime_fragment	417
+Canonical segment	5prime_fragment	316
+Canonical segment	alternative_end_transcript	104
+Canonical segment	internal_fragment	147
+Gene-fusion segment	non_adjacent fusion	16
+Gene-fusion segment	adjacent fusion	58
+Neo-segment	antisense	299
+Neo-segment	intergenic	603
+Neo-segment	intronic	187
+Splice-variant segment	alternative_splice_site	1098
+Splice-variant segment	exon_skipping	170
+Splice-variant segment	intron_retention	225
+Splice-variant segment	mutually_exclusive_exons	20
