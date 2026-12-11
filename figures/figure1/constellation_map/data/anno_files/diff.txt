@@ -1,3 +1,0 @@
-transcript_id	annotation	transcript_group	info
-test1	[chr19:12938608-12940655:+|CALR|CALR|NIC@combination_of_known_splicesites|1901]___TRA|between_gene___[chr10:128109030-128119319:-|MKI67|MKI67|ISM@internal_fragment|12036]	gene_fusion	TSR=3;JSR=3;length=3198;read_ids=ccs
-test2	[chr17:36948928-36953907:+|AATF|AATF|ISM@5prime_fragment|1154]___TRA|3prime-neo-exon___[chr10:7164106-7165571:+|NA|SFMBT2|genic_intron@mono-exon|0]	non_gene_fusion	TSR=9;JSR=9;length=2459;read_ids=ccs

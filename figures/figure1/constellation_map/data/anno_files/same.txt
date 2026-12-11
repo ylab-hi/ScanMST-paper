@@ -1,2 +1,0 @@
-transcript_id	annotation	transcript_group	info
-test3	[chr12:93467494-93501896:+|MRPL42|MRPL42|FSM@alternative_3end|15557]___TDUP|3prime-neo-exon___[chr12:93500780-93500990:+|NA|MRPL42|genic_intron@mono-exon|0]	non_gene_fusion	TSR=26;JSR=49;length=1439;read_ids=ccs

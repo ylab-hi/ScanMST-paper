@@ -1,0 +1,53 @@
+# Prostate cancer MST analysis
+#
+# Inputs are the deposited ScanMST outputs plus public references (see
+# resources/README.md). Paths are placeholders;
+#
+# Run from the project root:
+#   snakemake -n                                  (dry run: show the DAG)
+
+import os
+
+configfile: "config/config.yaml"
+
+
+workdir: os.path.dirname(workflow.basedir)
+
+
+SAMPLES = config["samples"]
+PY = "python"
+SCRIPTS = "workflow/scripts"
+D = "results/data"
+RAW = config["scanmst_dir"]
+
+
+def label(s):
+    return config.get("sample_labels", {}).get(s, s)
+
+
+wildcard_constraints:
+    sample="|".join(SAMPLES),
+
+
+include: "rules/pon_filter.smk"
+include: "rules/core.smk"
+include: "rules/graphs.smk"
+include: "rules/combined.smk"
+include: "rules/extras.smk"
+
+
+rule all:
+    input:
+        f"{D}/PON_filter/summary.tsv",
+        expand(f"{D}/transcripts_annotation/{{sample}}.txt", sample=SAMPLES),
+        expand(f"{D}/segment_links_stats/{{sample}}.txt", sample=SAMPLES),
+        expand(f"{D}/TSG_classifications/{{sample}}.txt", sample=SAMPLES),
+        expand(f"{D}/transcript_segment_graphs/original_with_gene_id_in_filtered/{{sample}}", sample=SAMPLES),
+        f"{D}/transcript_segments/combined_data/combined_TGs.final.txt",
+        f"{D}/adjacent_segments/combined_data/segment_link.data.txt",
+        f"{D}/adjacent_segments/combined_data/segment_link.dedup.data.txt",
+        f"{D}/TSG_stats/combined_data/combined_TSG_stats.txt",
+        f"{D}/path_length/combined_data/combined_path_length.txt",
+        f"{D}/all_neo_segments/all.bed",
+        f"{D}/transcripts/for_table/Prostate_cancer.tsv",
+        expand(f"{D}/cross_tsg_analysis/{{sample}}_gene_mst_tsg_plot_ranked_dotplot.pdf", sample=SAMPLES),

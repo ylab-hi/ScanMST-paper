@@ -1,0 +1,45 @@
+# Prostate cancer MST analysis (Chordoma used the same pipeline)
+
+# Samples to analyse.
+samples:
+  - 22Rv1
+  - DU145
+  - LNCaP
+  - LuCaP
+  - PC3
+  - VCaP
+
+# Display labels (for_table/Prostate_cancer.tsv). Unlisted samples use their name.
+sample_labels:
+  LuCaP: "LuCaP 35CR"
+
+# Raw ScanMST output: {scanmst_dir}/{sample}.vcf/.gtf/.fasta and graph_{sample}/
+scanmst_dir: inputs/scanmst
+
+# reference MSTs; currently WTC11 (normal iPSC; same ScanMST version and settings)
+pon_vcf: inputs/WTC11.vcf
+# breakpoint tolerance (bp) on BOTH breakpoints; LINKTYPE must also be identical
+pon_window: 10
+
+# Public references (see resources/README.md)
+#   GTF: NCBI RefSeq GRCh38.p14 annotation, chr-named
+#   FASTA: UCSC hg38
+ref_gtf: resources/GRCh38.p14.gtf
+ref_fa: resources/hg38.fa
+
+# Junction support cutoff: keep MSTs with JSR >= sr
+# (JSR = minimum link-level VCF SR over the MST's junctions)
+sr: 3
+
+# Mono-exon re-check: max intronic bp under a segment to call it an exon fragment
+mono_exon_max_intron_bp: 20
+
+# Gene-fusion segments: readthrough if the fused genes are neighbours (same chrom and
+# strand, no protein-coding/lncRNA gene between) and at most this far apart (bp)
+readthrough_max_gap: 150000
+
+# Tools
+sqanti: sqanti3_qc.py  # SQANTI3 QC script, expected on PATH
+polya_motif: resources/polyA_motif.txt
+# root for per-job temp dirs (SQANTI3 writes several GB of temp files)
+tmpdir: tmp
