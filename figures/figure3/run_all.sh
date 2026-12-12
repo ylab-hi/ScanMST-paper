@@ -4,7 +4,7 @@
 # Interpreter can be overridden: RSCRIPT=... bash run_all.sh
 set -euo pipefail
 
-RSCRIPT=${RSCRIPT:-/projects/b1171/twp7981/bin/mambaforge/envs/R/bin/Rscript}
+RSCRIPT=${RSCRIPT:-Rscript}
 
 cd "$(dirname "$0")"
 OUT=${1:-}

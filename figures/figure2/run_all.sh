@@ -4,9 +4,9 @@
 # Interpreters can be overridden: PYTHON=... RSCRIPT=... RSCRIPT_WEBR=... bash run_all.sh
 set -euo pipefail
 
-PYTHON=${PYTHON:-/projects/b1171/twp7981/bin/mambaforge/envs/bio/bin/python}
-RSCRIPT=${RSCRIPT:-/projects/b1171/twp7981/bin/mambaforge/envs/R/bin/Rscript}
-RSCRIPT_WEBR=${RSCRIPT_WEBR:-/projects/b1171/twp7981/bin/mambaforge/envs/webr/bin/Rscript}
+PYTHON=${PYTHON:-python}
+RSCRIPT=${RSCRIPT:-Rscript}
+RSCRIPT_WEBR=${RSCRIPT_WEBR:-Rscript}
 
 cd "$(dirname "$0")"
 OUT=${1:-}
