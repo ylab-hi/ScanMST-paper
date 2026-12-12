@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Per-peak ATAC vs MET-RNA correlation plots (Fig. S9).
-Reads tcga_atac_rna_met_data.tsv and emits a multi-panel scatter plot:
+"""Figure S8a: per-peak ATAC-seq vs MET RNA-seq correlation across TCGA cohorts.
+Multi-panel scatter plot, one panel per ATAC-seq peak near MET exons:
 - x = ATAC peak intensity, y = MET RNA-seq normalized expression
 - teal semi-transparent points, dark teal regression line, soft teal 95% CI band
 - PCC + p-value annotation per panel
+
+Usage: ATAC-seq_expression_correlation_plot.py [tcga_atac_rna_met_data.tsv] [ATAC-seq_correlations.pdf]
+Input columns used: peak, cohort, atac, exp. A PNG is written next to the PDF.
 """
 from __future__ import annotations
+import sys
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
@@ -27,10 +31,10 @@ import seaborn as sns
 from scipy import stats
 from matplotlib.collections import PolyCollection
 
-HERE = Path(__file__).resolve().parent
-DATA = HERE / "tcga_atac_rna_met_data.tsv"
-OUT_PNG = HERE / "ATAC-seq_correlations.png"
-OUT_PDF = HERE / "ATAC-seq_correlations.pdf"
+args = sys.argv[1:]
+DATA = Path(args[0] if len(args) > 0 else "tcga_atac_rna_met_data.tsv")
+OUT_PDF = Path(args[1] if len(args) > 1 else "ATAC-seq_correlations.pdf")
+OUT_PNG = OUT_PDF.with_suffix(".png")
 
 PEAK_ORDER = {
     "KIRP_60505":"chr7:116628870-116629371 (E1)",

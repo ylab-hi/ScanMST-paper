@@ -1,0 +1,6 @@
+sample	label	Gene-Neo_n	Neo-Neo_n	Inter-Gene_n	Intra-Gene_n	Gene-Neo_pct	Neo-Neo_pct	Inter-Gene_pct	Intra-Gene_pct
+UMChor1	UM-Chor1	125	41	92	53	40.19	13.18	29.58	17.04
+UCH7	U-CH7	218	124	149	14	43.17	24.55	29.5	2.77
+MUGCC1	MUG-CC1	133	57	65	26	47.33	20.28	23.13	9.25
+UCH2	U-CH2	109	21	55	28	51.17	9.86	25.82	13.15
+UCH14	U-CH14	276	69	179	14	51.3	12.83	33.27	2.6

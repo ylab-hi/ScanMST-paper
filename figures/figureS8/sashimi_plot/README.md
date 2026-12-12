@@ -1,4 +1,4 @@
-# sashimi_plot
+# MET Sashimi Plots (Fig S8d)
 
 Sashimi plots visualising MET splicing junctions across matched normal and tumor samples from CPTAC and TCGA.
 
@@ -27,19 +27,14 @@ Sashimi plots visualising MET splicing junctions across matched normal and tumor
 ## Running
 
 ```bash
-bash sashimi.sh
+bash sashimi.sh [out_prefix]    # default: sashimi_plot -> sashimi_plot.pdf
 ```
 
-The full command visualises the MET locus on chr7:116,570,000–116,670,000:
+`ggsashimi.py` needs `pysam` and calls `R` from `PATH` (ggplot2, gridExtra, data.table, gtable).
+The command plots the MET locus chr7:116,570,000–116,670,000:
 
 ```bash
-python ggsashimi.py \
-    -b input_bams.tsv \
-    -c chr7:116570000-116670000 \
-    -o output_figure \
-    --color-factor 3 \
-    --alpha 0.5 \
-    -M 60 \
-    --ann-height 1.2 \
-    -P palette.txt \
+python ggsashimi.py -b input_bams.tsv -c chr7:116570000-116670000 -o sashimi_plot \
+    --color-factor 3 --alpha 0.5 -M 60 --ann-height 1.2 -P palette.txt \
     --ymax-per-id "CPTAC_normal=400,TCGA_normal=100,CPTAC_tumor=400,ATCGA_tumor=100"
+```

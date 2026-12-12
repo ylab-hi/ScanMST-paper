@@ -1,4 +1,4 @@
-# ATAC-seq_expression_correlation_plot
+# ATAC-seq vs MET Expression Correlation (Fig S8a)
 
 Multi-panel scatter plots of ATAC-seq peak intensity versus MET RNA-seq normalized expression across TCGA cohorts, with Pearson correlation coefficients and 95% confidence intervals.
 
@@ -23,10 +23,10 @@ Tab-separated with one row per sample per peak:
 ## Running
 
 ```bash
-python ATAC-seq_expression_correlation_plot.py
+python ATAC-seq_expression_correlation_plot.py [tcga_atac_rna_met_data.tsv] [ATAC-seq_correlations.pdf]
 ```
 
-Outputs `ATAC-seq_correlations.pdf` and `ATAC-seq_correlations.png` in the current directory.
+Writes `ATAC-seq_correlations.pdf` and a `.png` next to it (defaults relative to the current directory).
 
 ## Peaks plotted
 

@@ -1,0 +1,13 @@
+sample	MET	Neo		
+TCGA-06-5417 (PTPRZ1 exon1)	4	14		
+C3N-00204 (ST7 exon1)	55	69		
+TCGA-77-A5GH (MET exon2)	0	5		
+TCGA-D7-6521 (MET exon5)	0	2		
+TCGA-BH-A0BZ (CAPZA2 exon1)	0	12		
+TCGA-38-4631 (CAPZA2 exon1)	0	11		
+TCGA-A5-A0R6 (CAPZA2 exon4)	0	4		
+C3L-03405 (PTPRZ1 exon2)	0	34		
+				
+				
+				
+				
