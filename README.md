@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./images/logo-dark.png">
-    <img src="./images/logo.png" alt="ScanMST-paper logo" width="420">
+    <img src="./images/logo.png" alt="ScanMST-paper logo" height="120">
   </picture>
 </p>
 
