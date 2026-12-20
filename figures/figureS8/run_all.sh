@@ -1,20 +1,23 @@
 #!/usr/bin/env bash
-# Regenerate all Figure S8 panels from the data in this directory.
-# Usage: bash run_all.sh [out_dir]   (default: outputs are written next to each input)
-# Interpreters can be overridden: PYTHON=... bash run_all.sh
-# Panel d (ggsashimi) calls `R` from PATH (ggplot2, gridExtra, data.table, gtable).
+# Regenerate all Figure S8 panels from the summary tables in this directory.
+# Usage: bash run_all.sh [out_dir]   (default: PDFs are written next to each TSV)
+# Interpreters can be overridden: PYTHON=... RSCRIPT=... bash run_all.sh
 set -euo pipefail
 
 PYTHON=${PYTHON:-python}
-export PYTHON
+RSCRIPT=${RSCRIPT:-Rscript}
 
 cd "$(dirname "$0")"
 OUT=${1:-}
 out() { if [[ -n "$OUT" ]]; then mkdir -p "$OUT"; echo "$OUT/$2"; else echo "$1/$2"; fi; }
 
-"$PYTHON" ATAC-seq_expression_correlation_plot/ATAC-seq_expression_correlation_plot.py \
-    ATAC-seq_expression_correlation_plot/tcga_atac_rna_met_data.tsv \
-    "$(out ATAC-seq_expression_correlation_plot ATAC-seq_correlations.pdf)"
-bash sashimi_plot/sashimi.sh "$(out sashimi_plot sashimi_plot)"
-"$PYTHON" MET_Neo_comparison/MET_Neo_barplot.py \
-    MET_Neo_comparison/MET_Neo_comparison.txt "$(out MET_Neo_comparison MET_Neo_barplot.pdf)"
+"$RSCRIPT" mst_number/mst_number_barplot.R \
+    mst_number/mst_number_barplot.tsv "$(out mst_number mst_number_barplot.pdf)"
+"$PYTHON" segment_link_annotation/segment_link_annotation_barplot.py \
+    segment_link_annotation/segment_link_annotation_barplot.tsv \
+    "$(out segment_link_annotation segment_link_annotation_barplot.pdf)"
+"$RSCRIPT" segment_link_annotation/segment_link_annotation_donut.R \
+    segment_link_annotation/segment_link_annotation_donut.tsv \
+    "$(out segment_link_annotation segment_link_annotation_donut.pdf)"
+"$PYTHON" enrichment/enrichment_dotplot.py \
+    enrichment/enrichment_dotplot.tsv "$(out enrichment enrichment_dotplot.pdf)"

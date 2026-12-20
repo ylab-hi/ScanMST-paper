@@ -214,3 +214,6 @@ __marimo__/
 
 # oh-my-claudecode state
 .omc/
+
+# Local source folder
+images/src/
