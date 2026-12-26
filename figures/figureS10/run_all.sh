@@ -13,3 +13,4 @@ OUT=${1:-}
 out() { if [[ -n "$OUT" ]]; then mkdir -p "$OUT"; echo "$OUT/$2"; else echo "$1/$2"; fi; }
 
 bash sashimi_plot/sashimi.sh "$(out sashimi_plot sashimi_plot)"
+"$PYTHON" MET_Neo_barplot/MET_Neo_barplot.py "$(out MET_Neo_barplot MET_Neo_barplot)"
