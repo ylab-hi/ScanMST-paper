@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Figure S9d: sashimi plots of MET splicing (chr7:116,570,000-116,670,000) in matched
+# Figure S10b: sashimi plots of MET splicing (chr7:116,570,000-116,670,000) in matched
 # CPTAC and TCGA normal / tumour RNA-seq BAMs (input_bams.tsv, palette.txt).
 # Usage: bash sashimi.sh [out_prefix]   (default: sashimi_plot -> sashimi_plot.pdf here)
 # ggsashimi.py needs pysam and calls `R` from PATH (ggplot2, gridExtra, data.table, gtable).

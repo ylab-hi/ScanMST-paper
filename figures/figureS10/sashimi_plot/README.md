@@ -1,4 +1,4 @@
-# MET Sashimi Plots (Fig S9d)
+# MET Sashimi Plots (Fig S10b)
 
 Sashimi plots visualising MET splicing junctions across matched normal and tumor samples from CPTAC and TCGA.
 
