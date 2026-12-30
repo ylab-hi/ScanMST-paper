@@ -66,7 +66,8 @@ def load() -> pd.DataFrame:
     df["MET"] = df["MET"].astype(int)
     df["Neo"] = df["Neo"].astype(int)
     df["gene"] = pd.Categorical(df["gene"], categories=GENE_ORDER, ordered=True)
-    df = df.sort_values(["gene", "exon", "sample_id"]).reset_index(drop=True)
+    # ties keep the input file order (multi-key sort is stable)
+    df = df.sort_values(["gene", "exon"]).reset_index(drop=True)
     return df
 
 
